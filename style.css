@@ -1,0 +1,1954 @@
+@charset "UTF-8";
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a[href^="tel:"] {
+  pointer-events: none;
+}
+@media screen and (max-width: 768px) {
+  a[href^="tel:"] {
+    pointer-events: auto;
+  }
+}
+
+a {
+  transition: opacity 0.3s;
+}
+a:hover {
+  opacity: 0.7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default padding */
+ul,
+ol {
+  padding: 0;
+}
+
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Set core root defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+
+/* Remove list styles on ul, ol elements with a class attribute */
+ul,
+ol {
+  list-style: none;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  -webkit-text-decoration-skip: ink;
+          text-decoration-skip-ink: auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Make images easier to work with */
+img {
+  max-width: 100%;
+  display: block;
+  width: 100%;
+}
+
+/* Natural flow and rhythm in articles by default */
+article > * + * {
+  margin-top: 1em;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Blur images when they have no alt attribute */
+img:not([alt]) {
+  filter: blur(10px);
+}
+
+/* フォームリセット */
+input,
+button,
+select,
+textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font: inherit;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type=checkbox],
+input[type=radio] {
+  display: none;
+}
+
+input[type=submit],
+input[type=button],
+label,
+button,
+select {
+  cursor: pointer;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+/* =========================
+   全体の横はみ出し防止（最優先）
+========================= */
+html {
+  overflow-x: hidden;
+}
+
+/* =========================
+   共通レイアウト
+========================= */
+body {
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #222222;
+  background-color: #f5f7fb;
+  overflow-x: hidden;
+  /* 長い日本語テキストが要素をはみ出さないよう全体に適用 */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.u-br-pc {
+  display: inline;
+}
+
+/* =========================
+   l-header（固定ヘッダー）
+========================= */
+.l-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+  /* 下スクロールで隠れ・上スクロールで現れるアニメーション */
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+  -webkit-transition: -webkit-transform 0.35s ease;
+          transition: transform 0.35s ease;
+}
+.l-header.is-hidden {
+  -webkit-transform: translateY(-100%);
+          transform: translateY(-100%);
+}
+
+.l-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: clamp(16px, 5%, 72px);
+  padding-right: clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.l-header__logo {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+}
+
+.l-header__logo-link {
+  display: block;
+  text-decoration: none;
+}
+
+.l-header__clinic-name {
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 700;
+  color: #2455a4;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.l-header__clinic-org {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: #888888;
+  letter-spacing: 0.04em;
+}
+
+.l-header__clinic-sub {
+  margin-top: 4px;
+  font-size: clamp(10px, 1vw, 11px);
+  color: #888888;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-header__pc-tel {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.l-header__pc-tel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #172e5a;
+  transition: opacity 0.3s;
+}
+.l-header__pc-tel-link svg {
+  color: #2455a4;
+  flex-shrink: 0;
+}
+.l-header__pc-tel-link:hover {
+  opacity: 0.75;
+}
+
+.l-header__pc-tel-number {
+  font-family: "Roboto", "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.l-header__pc-tel-label {
+  font-size: 10px;
+  color: #777777;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  text-align: right;
+}
+@media screen and (max-width: 1024px) {
+  .l-header__pc-tel-label {
+    display: none;
+  }
+}
+
+.l-header__sp-controls {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.l-header__tel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 18px;
+  background-color: #2455a4;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.l-header__tel-btn:hover {
+  opacity: 0.82;
+}
+
+/* =========================
+   p-gnav（PC ナビゲーション）
+========================= */
+.p-gnav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.p-gnav__list {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.p-gnav__link {
+  display: block;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #3a3a3a;
+  text-decoration: none;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.3s, opacity 0.3s;
+}
+.p-gnav__link::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 5px;
+  left: 18px;
+  right: 18px;
+  height: 1.5px;
+  background-color: #2455a4;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+.p-gnav__link:hover {
+  color: #2455a4;
+  opacity: 0.9;
+}
+.p-gnav__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* =========================
+   p-hamburger（ハンバーガーボタン）
+========================= */
+.p-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.p-hamburger__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #2455a4;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.p-hamburger.is-active .p-hamburger__line:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.p-hamburger.is-active .p-hamburger__line:nth-child(2) {
+  opacity: 0;
+}
+.p-hamburger.is-active .p-hamburger__line:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* =========================
+   p-gnav__drawer（スマホ用ドロワー）
+========================= */
+/* オーバーレイ：ドロワー外をタップで閉じる */
+.p-gnav__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 199;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity 0.35s ease, visibility 0.35s ease;
+          transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.p-gnav__overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   右スライド・プレミアムドロワー
+========================= */
+.p-gnav__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  /* 部分パネル：画面の最大88%・360px上限 */
+  width: min(360px, 88vw);
+  background: linear-gradient(160deg, #1a3060 0%, #0e1f42 55%, #090f24 100%);
+  z-index: 200;
+  overflow-y: auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+          flex-direction: column;
+  -webkit-transform: translateX(100%);
+          transform: translateX(100%);
+  -webkit-transition: -webkit-transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.p-gnav__drawer.is-open {
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+}
+
+/* ドロワー内 閉じるボタン（×） */
+.p-gnav__drawer-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  -webkit-flex-shrink: 0;
+          flex-shrink: 0;
+}
+.p-gnav__drawer-close::before,
+.p-gnav__drawer-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+}
+.p-gnav__drawer-close::before {
+  -webkit-transform: translate(-50%, -50%) rotate(45deg);
+          transform: translate(-50%, -50%) rotate(45deg);
+}
+.p-gnav__drawer-close::after {
+  -webkit-transform: translate(-50%, -50%) rotate(-45deg);
+          transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* メニューリスト */
+.p-gnav__drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 80px 0 0;
+  -webkit-flex: 1;
+          flex: 1;
+}
+
+/* 各アイテム：初期状態は右にオフセットして透明 */
+.p-gnav__drawer-item,
+.p-gnav__drawer-footer {
+  opacity: 0;
+  -webkit-transform: translateX(20px);
+          transform: translateX(20px);
+  -webkit-transition: opacity 0.32s ease, -webkit-transform 0.32s ease;
+          transition: opacity 0.32s ease, transform 0.32s ease;
+}
+/* ドロワーが開いたら順番に流れ込む */
+.p-gnav__drawer.is-open .p-gnav__drawer-item:nth-child(1) { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition-delay: 0.18s; transition-delay: 0.18s; }
+.p-gnav__drawer.is-open .p-gnav__drawer-item:nth-child(2) { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition-delay: 0.26s; transition-delay: 0.26s; }
+.p-gnav__drawer.is-open .p-gnav__drawer-item:nth-child(3) { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition-delay: 0.34s; transition-delay: 0.34s; }
+.p-gnav__drawer.is-open .p-gnav__drawer-item:nth-child(4) { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition-delay: 0.42s; transition-delay: 0.42s; }
+.p-gnav__drawer.is-open .p-gnav__drawer-footer          { opacity: 1; -webkit-transform: none; transform: none; -webkit-transition-delay: 0.50s; transition-delay: 0.50s; }
+/* 閉じる時はすぐリセット */
+.p-gnav__drawer:not(.is-open) .p-gnav__drawer-item,
+.p-gnav__drawer:not(.is-open) .p-gnav__drawer-footer {
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+
+/* リンク本体 */
+.p-gnav__drawer-link {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  padding: 22px clamp(28px, 8vw, 48px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  -webkit-transition: background 0.2s ease;
+          transition: background 0.2s ease;
+}
+.p-gnav__drawer-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ラベル（英語 + 日本語縦積み） */
+.p-gnav__drawer-label {
+  -webkit-flex: 1;
+          flex: 1;
+}
+.p-gnav__drawer-en {
+  display: block;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.42);
+  margin-bottom: 5px;
+}
+.p-gnav__drawer-ja {
+  display: block;
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+/* 矢印 */
+.p-gnav__drawer-arrow {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 16px;
+  -webkit-transition: -webkit-transform 0.25s ease, color 0.25s ease;
+          transition: transform 0.25s ease, color 0.25s ease;
+  margin-left: 16px;
+}
+.p-gnav__drawer-link:hover .p-gnav__drawer-arrow {
+  -webkit-transform: translateX(6px);
+          transform: translateX(6px);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* フッター：連絡先エリア */
+.p-gnav__drawer-footer {
+  padding: 28px clamp(28px, 8vw, 48px) 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: auto;
+}
+.p-gnav__drawer-tel-btn {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-justify-content: center;
+          justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: "Roboto", "M PLUS Rounded 1c", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  margin-bottom: 14px;
+  -webkit-transition: background 0.2s ease;
+          transition: background 0.2s ease;
+}
+.p-gnav__drawer-tel-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.p-gnav__drawer-address {
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.05em;
+  font-style: normal;
+  text-align: center;
+}
+
+/* =========================
+   p-hero（ヒーローエリア）
+   ─ フル幅写真 + 縦書きキャッチコピー（右側）
+========================= */
+.p-hero {
+  overflow: hidden;
+  background-color: #f0f4fa;
+}
+
+.p-hero__media {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.p-hero__img-wrap {
+  width: 100%;
+  line-height: 0;
+}
+
+.p-hero__img {
+  width: 100%;
+  height: 100vh;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: 55% center;
+     object-position: 55% center;
+  display: block;
+}
+
+.p-hero__credential {
+  position: absolute;
+  top: clamp(18px, 3.5%, 36px);
+  left: clamp(20px, 5%, 72px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  writing-mode: horizontal-tb;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.p-hero__credential-line {
+  height: 1px;
+  background-color: #c9a227;
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.p-hero__credential-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.p-hero__credential-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b4f00;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.p-hero__content {
+  position: absolute;
+  right: clamp(24px, 5%, 80px);
+  top: 64%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.p-hero__catch {
+  text-orientation: mixed;
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 2.8vw, 42px);
+  font-weight: 700;
+  line-height: 2;
+  color: #172e5a;
+  letter-spacing: 0.12em;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 28px 14px;
+  border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+}
+
+.p-hero__lead {
+  text-orientation: mixed;
+  font-size: clamp(11px, 1.2vw, 14px);
+  line-height: 2.4;
+  color: #333333;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 22px 11px;
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   p-features（当院の3つの特徴）
+========================= */
+.p-features {
+  background-color: #ffffff;
+  padding: 100px 0;
+}
+
+.p-features__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.p-features__section-head {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.p-features__en-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #2455a4;
+  margin-bottom: 14px;
+}
+
+.p-features__section-title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  color: #172e5a;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+}
+
+.p-features__accent-line {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: #2455a4;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.p-features__grid {
+  display: flex;
+  align-items: stretch;
+}
+
+.p-features__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 clamp(20px, 4%, 56px);
+  border-right: 1px solid #e8ecf2;
+  cursor: default;
+  transition: transform 0.35s ease;
+}
+.p-features__item:last-child {
+  border-right: none;
+}
+.p-features__item:hover {
+  transform: translateY(-5px);
+}
+
+.p-features__icon-wrap {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #deeaf9;
+  border-radius: 50%;
+  color: #1b4db5;
+}
+.p-features__icon-wrap svg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.p-features__label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #172e5a;
+  background-color: #e8f0fb;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.p-features__title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 1.8vw, 20px);
+  font-weight: 700;
+  color: #172e5a;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.p-features__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.p-features__text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #666666;
+  letter-spacing: 0.03em;
+  text-align: left;
+  flex: 1;
+}
+
+.p-features__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+  align-self: flex-start;
+}
+.p-features__link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 30px;
+  border: 2px solid #172e5a;
+  border-radius: 50px;
+  background: transparent;
+  color: #172e5a;
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.p-features__link span::after {
+  content: "→";
+  font-size: 0.85em;
+  transition: transform 0.3s ease;
+}
+.p-features__link:hover {
+  opacity: 1;
+}
+.p-features__link:hover span {
+  background: #172e5a;
+  color: #ffffff;
+  border-color: #172e5a;
+}
+.p-features__link:hover span::after {
+  transform: translateX(4px);
+}
+
+/* =========================
+   p-greeting（院長ごあいさつ）
+========================= */
+.p-greeting {
+  background-color: #fdfaf5;
+  padding: 96px 0;
+}
+
+.p-greeting__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.p-greeting__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.p-greeting__photo {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(26, 46, 90, 0.1);
+  line-height: 0;
+}
+.p-greeting__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.p-greeting__en-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #2455a4;
+  margin-bottom: 10px;
+}
+
+.p-greeting__title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  color: #172e5a;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.p-greeting__accent-line {
+  width: 44px;
+  height: 3px;
+  background-color: #2455a4;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+
+.p-greeting__text {
+  font-size: 15px;
+  line-height: 2;
+  color: #444444;
+  margin-bottom: 32px;
+}
+
+.p-greeting__signature {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px solid #e8e0d4;
+  padding-top: 20px;
+}
+
+.p-greeting__signature-role {
+  font-size: 12px;
+  color: #666666;
+  letter-spacing: 0.1em;
+}
+
+.p-greeting__signature-name {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 700;
+  color: #172e5a;
+  letter-spacing: 0.1em;
+}
+
+.p-greeting__credential {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 7px 16px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e8e0d4;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #555555;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.p-greeting__credential-line {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background-color: #c9a227;
+  flex-shrink: 0;
+}
+
+.p-greeting__credential-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.p-greeting__credential-text {
+  white-space: nowrap;
+}
+
+/* =========================
+   p-quick（クイックナビ）
+========================= */
+.p-quick {
+  background-color: #f5f7fb;
+  padding: 80px 0;
+}
+
+.p-quick__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.p-quick__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.p-quick__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 20px 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e8edf5;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.p-quick__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(36, 85, 164, 0.13);
+}
+
+.p-quick__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #deeaf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+.p-quick__icon svg {
+  color: #2455a4;
+  width: 36px;
+  height: 36px;
+}
+
+.p-quick__card-title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.4vw, 17px);
+  font-weight: 700;
+  color: #172e5a;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.p-quick__card-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #666666;
+  flex: 1;
+}
+
+.p-quick__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 9px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #172e5a;
+  letter-spacing: 0.08em;
+  border: 1px solid #172e5a;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.p-quick__card-link-arrow {
+  display: inline-block;
+  transition: -webkit-transform 0.25s ease;
+  transition: transform 0.25s ease;
+}
+.p-quick__card:hover .p-quick__card-link {
+  background-color: #172e5a;
+  color: #ffffff;
+}
+.p-quick__card:hover .p-quick__card-link-arrow {
+  -webkit-transform: translateX(4px);
+          transform: translateX(4px);
+}
+
+/* =========================
+   p-clinic-info（診療案内）
+========================= */
+.p-clinic-info {
+  background-color: #f0f4f8;
+  padding: 80px 0 0px;
+  overflow: hidden;
+}
+
+.p-clinic-info__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.p-clinic-info__section-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.p-clinic-info__en-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #2455a4;
+  margin-bottom: 14px;
+}
+
+.p-clinic-info__section-title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  color: #172e5a;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.p-clinic-info__accent-line {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: #2455a4;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.p-clinic-info__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.p-clinic-info__hours,
+.p-clinic-info__contact {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 4px 20px rgba(26, 46, 90, 0.07);
+  min-width: 0;
+}
+
+.p-clinic-info__card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #2455a4;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #eef2fb;
+  margin-bottom: 24px;
+  letter-spacing: 0.04em;
+}
+.p-clinic-info__card-title svg {
+  color: #2455a4;
+  flex-shrink: 0;
+}
+
+.p-clinic-info__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.c-clinic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 480px;
+}
+.c-clinic-table th,
+.c-clinic-table td {
+  border: 1px solid #d8dde6;
+  padding: 11px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+.c-clinic-table thead th {
+  background-color: #172e5a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.c-clinic-table tbody th {
+  background-color: #f5f8fc;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  padding-left: 14px;
+  font-size: 13px;
+  color: #172e5a;
+}
+.c-clinic-table td.is-open {
+  color: #2455a4;
+  font-weight: 700;
+  font-size: 17px;
+}
+.c-clinic-table td.is-rx {
+  background-color: #fff9ec;
+  color: #b86b00;
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+}
+.c-clinic-table td.is-exam {
+  background-color: #f0f4f8;
+  color: #666666;
+  font-size: 11px;
+  line-height: 1.4;
+  position: relative;
+}
+.c-clinic-table td.is-slash {
+  color: #cccccc;
+  font-size: 15px;
+}
+.c-clinic-table td.is-closed {
+  background-color: #f8f8f8;
+  color: #bbbbbb;
+  font-weight: 700;
+}
+
+.c-clinic-table__note-mark {
+  font-size: 9px;
+  vertical-align: super;
+  color: #666666;
+  font-weight: 400;
+  margin-left: 1px;
+}
+
+.p-clinic-info__notes {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.p-clinic-info__notes li {
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.8;
+  padding-left: 18px;
+  position: relative;
+}
+.p-clinic-info__notes li::before {
+  content: "※";
+  position: absolute;
+  left: 0;
+  color: #2455a4;
+}
+.p-clinic-info__notes li:last-child::before {
+  content: "●";
+  font-size: 7px;
+  top: 5px;
+}
+
+.p-clinic-info__tel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 20px;
+  background-color: #2455a4;
+  color: #ffffff;
+  border-radius: 12px;
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: opacity 0.3s;
+  margin-bottom: 10px;
+}
+.p-clinic-info__tel-btn svg {
+  flex-shrink: 0;
+}
+.p-clinic-info__tel-btn:hover {
+  opacity: 0.85;
+}
+
+.p-clinic-info__tel-hours {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #666666;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+.p-clinic-info__tel-hours svg {
+  color: #2455a4;
+  flex-shrink: 0;
+}
+
+.p-clinic-info__address {
+  padding: 20px 0;
+  border-top: 1px solid #eef2fb;
+  border-bottom: 1px solid #eef2fb;
+  margin-bottom: 20px;
+}
+
+.p-clinic-info__address-label,
+.p-clinic-info__notice-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #2455a4;
+  margin-bottom: 8px;
+}
+
+.p-clinic-info__address-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #222222;
+}
+
+.p-clinic-info__notice-text {
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+/* =========================
+   p-map（アクセス情報 ＋ 地図・外観）
+========================= */
+.p-map {
+  background-color: #f0f4f8;
+  padding: 80px 0;
+}
+
+.p-map__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.p-map__info {
+  margin-bottom: 40px;
+}
+
+.p-map__en-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #2455a4;
+  margin-bottom: 8px;
+}
+
+.p-map__title {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  color: #172e5a;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.p-map__accent-line {
+  width: 40px;
+  height: 3px;
+  background-color: #2455a4;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.p-map__detail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 20px;
+  align-items: center;
+}
+.p-map__detail dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2455a4;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.p-map__detail dt svg {
+  flex-shrink: 0;
+}
+.p-map__detail dd {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #222222;
+}
+.p-map__detail dd a {
+  color: #172e5a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.p-map__detail dd a:hover {
+  text-decoration: underline;
+}
+
+.p-map__visual {
+  display: flex;
+  gap: 20px;
+  height: 340px;
+}
+
+.p-map__frame {
+  flex: 6;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e0e6f0;
+  box-shadow: 0 4px 16px rgba(26, 46, 90, 0.08);
+  line-height: 0;
+}
+.p-map__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p-map__photo {
+  flex: 4;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e0e6f0;
+  box-shadow: 0 4px 16px rgba(26, 46, 90, 0.08);
+  margin: 0;
+}
+.p-map__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center top;
+     object-position: center top;
+}
+
+.p-map__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+.p-map__caption span {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* =========================
+   l-footer（3カラム・モダンフッター）
+========================= */
+.l-footer {
+  background-color: #172e5a;
+  color: #ffffff;
+  padding: 72px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.l-footer__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5%, 72px);
+  box-sizing: border-box;
+}
+
+.l-footer__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.l-footer__org {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 6px;
+}
+
+.l-footer__clinic-name {
+  font-family: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.l-footer__clinic-en {
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.l-footer__nav-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 18px;
+}
+
+.l-footer__nav-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.l-footer__nav-link {
+  display: inline-block;
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.25s;
+}
+.l-footer__nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+.l-footer__nav-link:hover {
+  color: #ffffff;
+}
+.l-footer__nav-link:hover::after {
+  width: 100%;
+}
+
+.l-footer__contact-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.l-footer__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: opacity 0.25s;
+  margin-bottom: 4px;
+}
+.l-footer__tel svg {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.l-footer__tel:hover {
+  opacity: 0.75;
+}
+
+.l-footer__tel-hours {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+
+.l-footer__address {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.l-footer__copyright {
+  padding: 22px 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.14em;
+}
+
+/* =========================
+   レスポンシブ（lg: 1024px 以下）
+   ヘッダーのみ → ハンバーガー切り替え
+========================= */
+@media screen and (max-width: 1024px) {
+  .p-gnav {
+    display: none;
+  }
+  .l-header__pc-tel {
+    display: none;
+  }
+  .l-header__inner {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .l-header__sp-controls {
+    display: flex;
+  }
+}
+/* =========================
+   レスポンシブ（lg: 1080px 以下）
+   ─ 4列グリッドなど横幅に敏感なレイアウトを早期に折り返す
+========================= */
+@media screen and (max-width: 1080px) {
+  /* クイックメニュー: 4列 → 2列（メイン修正） */
+  .p-quick__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  /* 院長ごあいさつ: gapを縮小 */
+  .p-greeting__grid {
+    gap: 36px;
+  }
+  /* 特徴エリア: アイテムのpadding縮小 */
+  .p-features__item {
+    padding: 0 clamp(12px, 2%, 24px);
+  }
+  /* フッター: 3列 → 2列 */
+  .l-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================
+   レスポンシブ（md-sm: 860px 以下）
+   ─ 2列グリッドを縦積みに切り替える中間ポイント
+========================= */
+@media screen and (max-width: 860px) {
+  /* 院長ごあいさつ: 2列 → 1列 */
+  .p-greeting__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .p-greeting__photo {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  /* 診療案内: 2列 → 1列 */
+  .p-clinic-info__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  /* フッター: 2列 → 1列 */
+  .l-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+  .l-footer__nav-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* 特徴エリア: 3列flexを縦積みに */
+  .p-features__grid {
+    -webkit-flex-wrap: wrap;
+            flex-wrap: wrap;
+  }
+  .p-features__item {
+    -webkit-flex: 0 0 100%;
+            flex: 0 0 100%;
+    border-right: none;
+    border-bottom: 1px solid #e8ecf2;
+    padding: 32px 0;
+    -webkit-flex-direction: row;
+            flex-direction: row;
+    -webkit-align-items: flex-start;
+            align-items: flex-start;
+    text-align: left;
+    gap: 20px;
+  }
+  .p-features__item:last-child {
+    border-bottom: none;
+  }
+  .p-features__icon-wrap {
+    -webkit-flex-shrink: 0;
+            flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0;
+  }
+  .p-features__body {
+    -webkit-align-items: flex-start;
+            align-items: flex-start;
+  }
+  .p-features__link {
+    -webkit-align-self: flex-start;
+            align-self: flex-start;
+  }
+}
+
+/* =========================
+   レスポンシブ（md: 768px 以下）
+   ─ ヒーロー：縦書き → 横書きに切り替え
+========================= */
+@media screen and (max-width: 768px) {
+  .p-hero__img {
+    /* 375px でも高さが過剰にならないよう vw ベースで制御 */
+    height: clamp(220px, 50vw, 300px);
+  }
+  .p-hero__credential {
+    top: 12px;
+    left: 14px;
+    font-size: 10px;
+    padding: 4px 10px 4px 8px;
+  }
+  .p-hero__content {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 16px 8px;
+    background-color: #f0f4fa;
+    line-height: normal;
+  }
+  .p-hero__catch {
+    writing-mode: horizontal-tb;
+    text-orientation: initial;
+    /*
+     * 16文字「家族の笑顔を、おなかから支える。」を1行に収める計算:
+     * 375px コンテンツ幅 ≈ 335px ÷ 16文字 ≈ 20.9px → 上限19px以下が必要
+     * clamp(17px, 5vw, 28px): 375px→18.75px で300px < 335px ✓
+     */
+    font-size: clamp(17px, 5vw, 28px);
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #172e5a;
+    overflow-wrap: break-word;
+  }
+  .p-hero__lead {
+    writing-mode: horizontal-tb;
+    text-orientation: initial;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #444444;
+  }
+  .p-features {
+    /* 375px: 48px / 768px: 64px */
+    padding: clamp(48px, 8vw, 64px) 0;
+  }
+  .p-features__section-head {
+    /* 375px: 28px / 768px: 40px */
+    margin-bottom: clamp(28px, 5.5vw, 40px);
+  }
+  .p-features__section-title {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+  .p-features__grid {
+    flex-direction: column;
+    gap: 0;
+  }
+  .p-features__item {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    /* 375px: 14px / 768px: 20px */
+    gap: clamp(14px, 3.5vw, 20px);
+    /* 375px: 20px / 768px: 28px */
+    padding: clamp(20px, 4vw, 28px) 0;
+    border-right: none;
+    border-bottom: 1px solid #e8ecf2;
+  }
+  .p-features__item:last-child {
+    border-bottom: none;
+  }
+  .p-features__icon-wrap {
+    /* 375px: 50px / 768px: 60px */
+    width: clamp(50px, 8vw, 60px);
+    height: clamp(50px, 8vw, 60px);
+    margin-bottom: 0;
+    -webkit-flex-shrink: 0;
+            flex-shrink: 0;
+  }
+  .p-features__icon-wrap svg {
+    /* 375px: 28px / 768px: 32px */
+    width: clamp(28px, 4.5vw, 32px);
+    height: clamp(28px, 4.5vw, 32px);
+  }
+  .p-features__body {
+    flex: 1;
+  }
+  .p-features__label {
+    /* 375px: 10px / 768px: 11px */
+    font-size: clamp(10px, 2.5vw, 11px);
+    padding: clamp(3px, 0.5vw, 4px) clamp(10px, 2vw, 14px);
+  }
+  .p-features__title {
+    /* 375px: 15px / 768px: 17px */
+    font-size: clamp(15px, 4.2vw, 17px);
+    margin-bottom: clamp(8px, 2.5vw, 10px);
+  }
+  .p-features__text {
+    /* 375px: 12px / 768px: 14px */
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+  .p-features__link {
+    padding-top: 16px;
+    -webkit-align-self: flex-start;
+            align-self: flex-start;
+  }
+  .u-br-pc {
+    display: none;
+  }
+  .p-clinic-info {
+    padding: 56px 0 0;
+  }
+  .p-clinic-info__section-head {
+    margin-bottom: 36px;
+  }
+  .p-clinic-info__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .p-clinic-info__hours,
+.p-clinic-info__contact {
+    padding: 24px 20px;
+  }
+  .p-clinic-info__tel-btn {
+    font-size: 22px;
+    padding: 16px 16px;
+  }
+  .p-greeting {
+    padding: 56px 0;
+  }
+  .p-greeting__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .p-greeting__photo {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .p-quick {
+    padding: 56px 0;
+  }
+  .p-quick__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  /* SP2列時：カードの横余白を詰めてボタンが収まるようにする */
+  /* カードタイトルを小さくして長い文字列が収まるように */
+  .p-quick__card-title {
+    font-size: clamp(13px, 3.5vw, 15px);
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .p-quick__card-text {
+    font-size: 12px;
+  }
+  .p-quick__card {
+    padding: 24px 14px 20px;
+  }
+  /* ボタンを100%幅にして確実にカード内に収める */
+  .p-quick__card-link {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 12px;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+  }
+  .p-map {
+    padding: 56px 0;
+  }
+  .p-map__visual {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+  .p-map__frame {
+    height: 300px;
+    flex: none;
+  }
+  .p-map__photo {
+    height: 300px;
+    flex: none;
+    background-color: #eef1f7;
+  }
+  .p-map__photo img {
+    height: 100%;
+    -o-object-fit: contain;
+       object-fit: contain;
+    -o-object-position: center center;
+       object-position: center center;
+  }
+  .l-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 36px;
+  }
+  .l-footer__nav-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
